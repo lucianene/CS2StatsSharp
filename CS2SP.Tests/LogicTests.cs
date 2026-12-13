@@ -29,6 +29,8 @@ public class ModProfilesTests
     [InlineData("deathmatch")]
     [InlineData("aim")]
     [InlineData("AIM")]
+    [InlineData("arms_race")]
+    [InlineData("ARMS_RACE")]
     [InlineData("casual")]
     [InlineData("zombie")]
     [InlineData("retake")]
@@ -60,6 +62,15 @@ public class ModProfilesTests
         var aim = ModProfiles.Resolve("aim");
         Assert.False(aim.FreeForAll);
         Assert.True(aim.ResetStateOnSpawn);
+    }
+
+    [Fact]
+    public void Arms_race_resets_on_spawn_and_is_not_ffa()
+    {
+        var gg = ModProfiles.Resolve("arms_race");
+        Assert.Equal(ModProfiles.ArmsRace, gg);
+        Assert.False(gg.FreeForAll);
+        Assert.True(gg.ResetStateOnSpawn);
     }
 
     [Fact]

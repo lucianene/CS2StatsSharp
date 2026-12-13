@@ -16,7 +16,7 @@ public sealed class SpConVars
     // baked-in host (api-test) would be contacted from production.
     public readonly FakeConVar<string> ApiAddress = new("sp_api_round_address", "Full URL for the mod stats endpoint", "");
     public readonly FakeConVar<string> GameMode = new("sp_game_mode", "Game mode label (deathmatch, zombie, retake, …)", "deathmatch");
-    public readonly FakeConVar<string> Mod = new("sp_mod", "Mod type driving stat behavior: matchmaking, deathmatch, retake, aim, zombie, …", "matchmaking");
+    public readonly FakeConVar<string> Mod = new("sp_mod", "Mod type driving stat behavior: matchmaking, deathmatch, retake, aim, arms_race, zombie, …", "matchmaking");
     public readonly FakeConVar<string> ServerId = new("sp_server_id", "This server's identifier (game_servers.container_name) so the API buckets stats to the right server.", "");
     public readonly FakeConVar<float> DmInterval = new("sp_dm_upload_interval", "Seconds between periodic stats uploads", 30.0f, ConVarFlags.FCVAR_NONE, new RangeValidator<float>(1f, 86400f));
 

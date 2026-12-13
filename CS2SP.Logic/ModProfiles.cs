@@ -26,6 +26,13 @@ public static class ModProfiles
     /// <summary>Team scoring + respawn waves + round_end. PlayCup cs2aim.</summary>
     public static readonly ModProfile Aim = new("aim", FreeForAll: false, ResetStateOnSpawn: true);
 
+    /// <summary>
+    /// Team gun game with instant respawn. Same flags as aim: a ladder round
+    /// lasts until someone wins it, so DeadThisRound must clear on spawn.
+    /// PlayCup cs2gg.
+    /// </summary>
+    public static readonly ModProfile ArmsRace = new("arms_race", FreeForAll: false, ResetStateOnSpawn: true);
+
     /// <summary>Round-based teams, no mid-round respawn. PlayCup cs2casual.</summary>
     public static readonly ModProfile Casual = new("casual", FreeForAll: false, ResetStateOnSpawn: false);
 
@@ -43,6 +50,7 @@ public static class ModProfiles
         Matchmaking,
         Deathmatch,
         Aim,
+        ArmsRace,
         Casual,
         Zombie,
         Retake,

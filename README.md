@@ -34,7 +34,7 @@ game/csgo/addons/counterstrikesharp/plugins/CS2SP/CS2SP.dll
 game/csgo/addons/counterstrikesharp/plugins/CS2SP/CS2SP.Logic.dll
 ```
 
-`make setup` / `make plugins` on **cs2aim**, **cs2dm**, **cs2zm**, and **cs2casual** fetch the GitHub `latest` prerelease into that mod's `addons`. **cs2mm** does not — stats are built into CS2MM.
+`make setup` / `make plugins` on **cs2aim**, **cs2gg**, **cs2dm**, **cs2zm**, and **cs2casual** fetch the GitHub `latest` prerelease into that mod's `addons`. **cs2mm** does not — stats are built into CS2MM.
 
 ## Runtime
 
@@ -70,7 +70,7 @@ Every upload includes `match.round` and, once the match clock is running, `match
 
 String FakeConVars (`sp_mod`, `sp_game_mode`, `sp_api_round_address`, `sp_server_id`, `sp_match_id`) must have **nothing after the closing quote** on the cfg line. A trailing `// comment` is stored as part of the value and breaks the POST URL.
 
-Unknown `sp_mod` values fall back to matchmaking. PlayCup `sp_mod` values: `deathmatch`, `aim`, `casual`, `zombie`. `aim` is team scoring with respawn (`resetStateOnSpawn`); it is not FFA. Add a row in `CS2SP.Logic/ModProfiles.cs` for a new mode — handlers only read the flags.
+Unknown `sp_mod` values fall back to matchmaking. PlayCup `sp_mod` values: `deathmatch`, `aim`, `arms_race`, `casual`, `zombie`. `aim` and `arms_race` are team scoring with respawn (`resetStateOnSpawn`); they are not FFA. Add a row in `CS2SP.Logic/ModProfiles.cs` for a new mode — handlers only read the flags.
 
 ## Stats captured
 
